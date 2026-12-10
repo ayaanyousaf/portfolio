@@ -30,6 +30,8 @@
   --animate-fade-in-up-delay-3: fade-in-up 0.7s ease-out 0.6s forwards;
   --animate-fade-in-up-delay-4: fade-in-up 0.7s ease-out 0.8s forwards;
   --animate-fade-in-up-delay-5: fade-in-up 0.7s ease-out 1.0s forwards; 
+
+  --animate-skill-glow: skill-glow 10s ease-in-out infinite;
 }
 
 @keyframes wave {
@@ -101,7 +103,15 @@
     transform: translateX(0);
   }
 }
+@keyframes skill-glow {
+  0%, 45%, 100% {
+    box-shadow: 0 0 0 transparent;
+  }
 
+  10%, 30% {
+    box-shadow: 0 0 12px rgba(30, 176, 255, 0.765);
+  }
+}
 
 @layer base {
   :root {

@@ -65,15 +65,20 @@ export const SkillsSection = () => {
           </div>
         </SectionFade>
 
-        <div className="flex flex-wrap gap-4 justify-center">  {/* Skill Card */}
-          {filteredSkills.map((skill) => (
+        <div
+          key={activeCategory}
+          className="flex flex-wrap gap-4 justify-center"
+        >  {/* Skill Card */}
+          {filteredSkills.map((skill, index) => (
             <SectionFade key={skill.name} animate="animate-fade-in-up" threshold={0.7}>
               <div
+                style={{ animationDelay: `${index * 0.3}s`, animationDuration: `${filteredSkills.length * 0.3 + 1}s` }}
                 className={cn(
                   "flex flex-col justify-center items-center overflow-hidden rounded-xl",
                   "h-20 w-20 md:h-40 md:w-40 p-2",
                   "gradient-border md:shadow-xs",
-                  "card-hover hover:border-2 hover:border-primary hover:card-glow"
+                  "card-hover hover:border-2 hover:border-primary hover:card-glow",
+                  "max-md:motion-safe:animate-skill-glow"
                 )}
               >
                 <img src={skill.logo} alt={skill.name} className="mx-auto max-w-10 max-h-10 md:max-w-25 md:max-h-25 justify-self-center" />
