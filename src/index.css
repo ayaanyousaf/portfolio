@@ -178,7 +178,8 @@
 }
 
 @utility text-glow {
-  @apply relative; {/* @apply is used to add existing tailwind styles to the class */}
+  /* @apply is used to add existing tailwind styles to the class */
+  @apply relative; 
   text-shadow: 0 0 10px rgba(167, 139, 250, 0.5); 
 }
 
