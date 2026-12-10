@@ -24,31 +24,43 @@ export const AboutSection = () => {
               <p className="flex items-start text-lg text-muted-foreground">
                 <span className="shrink-0 pr-2 text-2xl">🎓</span>
                 <span className="flex-1 text-left">
-                  4th-year Computer Science student at Ontario Tech University.
+                  Fourth-year Computer Science student at Ontario Tech University.
+                </span>
+              </p>
+
+              <p className="flex items-start text-lg text-muted-foreground">
+                <span className="shrink-0 pr-2 text-2xl">🧪</span>
+                <span className="flex-1 text-left">
+                  Currently focused on software quality assurance and test automation.
                 </span>
               </p>
 
               <p className="flex items-start text-lg text-muted-foreground">
                 <span className="shrink-0 pr-2 text-2xl">👨🏽‍💻</span>
                 <span className="flex-1 text-left">
-                  Passionate about building software applications with
-                  real-world impact.
+                  Passionate about developing reliable, maintainable, and high-quality software.
                 </span>
               </p>
 
               <p className="flex items-start text-lg text-muted-foreground">
                 <span className="shrink-0 pr-2 text-2xl">📝</span>
                 <span className="flex-1 text-left">
-                  I enjoy the rush of solving a new problem and always having
-                  something to learn.
+                  I enjoy solving complex problems and always having something new to learn.
                 </span>
               </p>
 
               <p className="flex items-start text-lg text-muted-foreground">
-                <span className="shrink-0 pr-2 text-2xl">🛠️</span>
+                <span className="shrink-0 pr-2 text-2xl">🏋🏽‍♂️</span>
                 <span className="flex-1 text-left">
                   Beyond code, I enjoy lifting weights, travelling, and playing
                   video games.
+                </span>
+              </p>
+
+              <p className="flex items-start text-lg text-muted-foreground">
+                <span className="shrink-0 pr-2 text-2xl">🚀</span>
+                <span className="flex-1 text-left">
+                  Actively seeking internship and new graduate opportunities.
                 </span>
               </p>
 
@@ -66,7 +78,7 @@ export const AboutSection = () => {
             className="order-1 md:order-2"
           >
             <div className="grid grid-cols-1 gap-6">
-              <div className="image-glow h-56 w-56 md:w-80 md:h-80 md:mb-2 rounded-full overflow-hidden mx-auto">
+              <div className="image-glow h-56 w-56 md:w-90 md:h-90 md:mb-2 rounded-full overflow-hidden mx-auto">
                 <img src="/selfie.jpg" className="w-full h-full object-cover" />
               </div>
               <div className="justify-self-center p-6">
