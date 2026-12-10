@@ -1,7 +1,7 @@
-import { Linkedin, Mail, MapPin, MessageCircle, Phone, Send, User } from "lucide-react"
+import { Mail, MapPin, MessageCircle, Phone, Send, User } from "lucide-react"
 import { cn } from "../lib/utils"
 import { useRef, useState } from "react"
-import emailjs from "emailjs-com"
+import emailjs from "@emailjs/browser"
 import { useToast } from "../hooks/use-toast"
 import { SectionFade } from "./ui/SectionFade"
 import Earth from "./ui/Earth"
@@ -18,7 +18,7 @@ export const ContactSection = () => {
   const sendEmail = (e) => {
     e.preventDefault()
 
-    // Prevents double clicks and spam
+    // Prevents duplicate submissions while sending
     if (isSending) {
       return
     }
@@ -34,27 +34,33 @@ export const ContactSection = () => {
      */
     emailjs
       .sendForm(
-        import.meta.env.VITE_EMAILJS_SERVICE_ID, // Service ID (set in .env for security)
+        import.meta.env.VITE_EMAILJS_SERVICE_ID, // Service ID
         import.meta.env.VITE_EMAILJS_TEMPLATE_ID, // Template ID
         form.current,
-        import.meta.env.VITE_EMAILJS_PUBLIC_KEY, // Public key
-    ).then(
-      (result) => {
-        console.log("Success: ", result.text)
+        {
+          publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY, // Public key
+        } 
+      ).then(
+        (result) => {
+          console.log("Success: ", result.text)
 
-        toast({
+          toast({
             title: "Message sent!",
             description: "Thank you for your message! I'll get back to you soon."
-        });
+          });
 
-        form.current.reset()
-      })
+          form.current.reset()
+        })
       .catch((error) => {
-        console.error("Error: ", error.text)
-        alert("Failed to send message. Try again later.")
+        console.error("EmailJS error: ", error)
+        toast({
+          title: "Message failed to send",
+          description: "Please try again later or contact me directly by email.",
+          variant: "destructive"
+        })
       })
       .finally(() => {
-        setIsSending(false); 
+        setIsSending(false);
       })
   }
 
@@ -128,43 +134,43 @@ export const ContactSection = () => {
 
               <form ref={form} onSubmit={sendEmail} className="text-left space-y-6">
                 <div>
-                  <label htmlFor="name" className="flex text-sm font-medium mb-2"> <User className="mr-2" size={20}/> Name</label>
-                  <input 
-                    type="text" 
-                    id="name" 
-                    name="name" 
+                  <label htmlFor="name" className="flex text-sm font-medium mb-2"> <User className="mr-2" size={20} /> Name</label>
+                  <input
+                    type="text"
+                    id="name"
+                    name="name"
                     required
                     className="w-full px-4 py-3 rounded-md border border-input bg-background focus:outline-hidden focus:ring-2 focus:ring-primary"
-                    placeholder="Your name" 
+                    placeholder="Your name"
                   />
                 </div>
 
                 <div>
                   <label htmlFor="email" className="flex text-sm font-medium mb-2"> <Mail className="mr-2" size={20} /> Email</label>
-                  <input 
-                    type="email" 
-                    id="email" 
-                    name="email" 
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
                     required
                     className="w-full px-4 py-3 rounded-md border border-input bg-background focus:outline-hidden focus:ring-2 focus:ring-primary"
-                    placeholder="Email address" 
+                    placeholder="Email address"
                   />
                 </div>
 
                 <div>
                   <label htmlFor="message" className="flex text-sm font-medium mb-2"> <MessageCircle size={20} className="mr-2" /> Message</label>
                   <textarea
-                    id="message" 
-                    name="message" 
+                    id="message"
+                    name="message"
                     required
                     className="w-full px-4 py-3 md:h-50 h-40 rounded-md border border-input bg-background focus:outline-hidden focus:ring-2 focus:ring-primary"
-                    placeholder="Hi Ayaan, I'd love to chat about a new opportunity you may be interested in!" 
+                    placeholder="Hi Ayaan, I'd love to chat about a new opportunity you may be interested in!"
                   />
                 </div>
-                <button type="submit" className={cn(
-                    "cosmic-button cursor-pointer w-full flex items-center justify-center gap-2",
-                    isSending ? "bg-primary/20" : "bg-primary"
-                  )}
+                <button type="submit" disabled={isSending} className={cn(
+                  "cosmic-button cursor-pointer disabled:cursor-not-allowed w-full flex items-center justify-center gap-2",
+                  isSending ? "bg-primary/20" : "bg-primary"
+                )}
                 >
                   {isSending ? "Sending..." : "Send Message"}
                   <Send size={16} className={cn(isSending ? "hidden" : "block")} />
