@@ -17,7 +17,7 @@ export const WorkSection = () => {
                 </a>
                 <div className="text-start w-full block">
                   <h3 className="text-lg md:text-2xl font-semibold">
-                    IT Support Technician - RK Studios
+                    IT Support Technician
                   </h3>
                   <p className="mt-2 text-sm md:text-lg text-gray-400">
                     RK Studios
@@ -26,10 +26,9 @@ export const WorkSection = () => {
                     Aug 2021 - Aug 2022
                   </p>
                   <ul className="mt-2 text-sm md:text-base list-disc ml-8 space-y-2">
-                    <li>Set up and configured software for photography, allowing for operation on schedule. </li>
-                    <li>Managed IT systems and software, including Adobe Photoshop and Lightroom. </li>
-                    <li>Provided technical troubleshooting, resolving issues with Dropbox and Google Drive.</li>
-                    <li>Effectively communicated solutions to staff and event organizers.</li>
+                    <li>Set up and configured computer hardware and software to support photography and event operations.</li>
+                    <li>Assisted staff with hardware and software issues, providing end-user support and minimizing downtime.</li>
+                    <li>Diagnosed Google Drive and file-sharing issues, communicating solutions clearly to non-technical users.</li>
                   </ul>
                 </div>
               </div>
