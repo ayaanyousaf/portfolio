@@ -18,11 +18,12 @@ export const HomeSection = () => {
                 I'm interested in
                 <TypeAnimation
                   sequence={[
+                    " Software Engineering", 2000,
+                    " Quality Assurance", 2000,
+                    " Test Automation", 2000, 
                     " Full Stack Development", 2000,
+                    " AI-Assisted Development", 2000,
                     " Artificial Intelligence", 2000,
-                    " Data Structures & Algorithms", 2000, 
-                    " Data Science", 2000,
-                    " Game Development", 2000,
                   ]}
                   wrapper="span"
                   speed={50}
