@@ -2,6 +2,7 @@ import { Mail, MapPin, MessageCircle, Phone, Send, User } from "lucide-react"
 import { cn } from "../lib/utils"
 import { useRef, useState } from "react"
 import emailjs from "@emailjs/browser"
+import ReCAPTCHA from "react-google-recaptcha"
 import { useToast } from "../hooks/use-toast"
 import { SectionFade } from "./ui/SectionFade"
 import Earth from "./ui/Earth"
@@ -10,9 +11,9 @@ import Earth from "./ui/Earth"
 export const ContactSection = () => {
   const { toast } = useToast()
 
-  // EmailJS integration for Contact Form API
+  // Form references for EmailJS API and Google reCAPTCHA
   const form = useRef(null)
-
+  const captchaRef = useRef(null)
 
   const [isSending, setIsSending] = useState(false);  // Checks if a message is currently being sent
   const sendEmail = (e) => {
@@ -20,6 +21,17 @@ export const ContactSection = () => {
 
     // Prevents duplicate submissions while sending
     if (isSending) {
+      return
+    }
+
+    // reCAPTCHA Validation
+    if (!captchaRef.current?.getValue()) {
+      toast({
+        title: "Verification required",
+        description: "Please complete the CAPTCHA before sending.",
+        variant: "destructive"
+      })
+
       return
     }
 
@@ -60,7 +72,8 @@ export const ContactSection = () => {
         })
       })
       .finally(() => {
-        setIsSending(false);
+        captchaRef.current?.reset()
+        setIsSending(false)
       })
   }
 
@@ -121,7 +134,7 @@ export const ContactSection = () => {
               </div>
             </div>
             <div className="mt-6">
-              <div className="relative mx-auto w-full max-w-md sm:max-w-lg h-[18rem] md:h-[24rem]">
+              <div className="relative mx-auto w-full max-w-md sm:max-w-lg h-72 md:h-96">
                 {/* Earth fills this box */}
                 <Earth className="absolute inset-0 w-full h-full" />
               </div>
@@ -167,6 +180,15 @@ export const ContactSection = () => {
                     placeholder="Hi Ayaan, I'd love to chat about a new opportunity you may be interested in!"
                   />
                 </div>
+                {/* Google reCAPTCHA */}
+                <div className="flex justify-center"> 
+                  <ReCAPTCHA
+                    ref={captchaRef}
+                    sitekey={import.meta.env.VITE_RECAPTCHA_SITE_KEY}
+                    theme="dark"
+                  />
+                </div>
+                {/* Submit button */}
                 <button type="submit" disabled={isSending} className={cn(
                   "cosmic-button cursor-pointer disabled:cursor-not-allowed w-full flex items-center justify-center gap-2",
                   isSending ? "bg-primary/20" : "bg-primary"
